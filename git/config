@@ -44,8 +44,12 @@
 
 [alias]
 	# GitHub-style review: syntax-highlighted, side-by-side diff through delta.
-	# Plain `git diff` keeps the default pager.
-	review = -c core.pager=delta -c interactive.diffFilter='delta --color-only' diff
+	# Plain `git diff` keeps the default pager. With no arguments, untracked
+	# files are appended as new files; git diff alone never shows them.
+	# Shell aliases run from the repo root, so diff arguments are resolved from
+	# GIT_PREFIX (the directory the alias was called from).
+	review = "!f() { { (cd \"${GIT_PREFIX:-.}\" && git diff \"$@\"); [ $# -eq 0 ] && git ls-files --others --exclude-standard -z | xargs -0 -n1 git diff --no-index -- /dev/null; } | delta; }; f"
+	review-inline = -c delta.side-by-side=false review
 	review-show = -c core.pager=delta show
 
 [delta]
