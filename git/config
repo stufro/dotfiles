@@ -41,3 +41,19 @@
 [branch]
 	# `git branch` lists most recently committed first.
 	sort = -committerdate
+
+[alias]
+	# GitHub-style review: syntax-highlighted, side-by-side diff through delta.
+	# Plain `git diff` keeps the default pager.
+	review = -c core.pager=delta -c interactive.diffFilter='delta --color-only' diff
+	review-show = -c core.pager=delta show
+
+[delta]
+	# n / N jump between files.
+	navigate = true
+	line-numbers = true
+	side-by-side = true
+	# file:line references become clickable links.
+	hyperlinks = true
+	# Follow the macOS light/dark appearance.
+	detect-dark-light = auto
