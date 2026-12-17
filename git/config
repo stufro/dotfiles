@@ -56,6 +56,8 @@
 	# n / N jump between files.
 	navigate = true
 	line-numbers = true
+	# Hunk headers show the file path, not just the line number and context.
+	hunk-header-style = file line-number syntax
 	side-by-side = true
 	# file:line references become clickable links.
 	hyperlinks = true
